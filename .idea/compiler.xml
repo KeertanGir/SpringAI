@@ -17,6 +17,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="openai" />
+        <module name="chatclintlearning" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
@@ -25,6 +26,7 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="chatclintlearning" options="-parameters" />
       <module name="ollama" options="-parameters" />
       <module name="openai" options="-parameters" />
       <module name="openailearning" options="-parameters" />
