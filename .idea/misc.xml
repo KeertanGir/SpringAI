@@ -6,6 +6,8 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/ollama/pom.xml" />
+        <option value="$PROJECT_DIR$/chatclintlearning/pom.xml" />
+        <option value="$PROJECT_DIR$/openai/pom.xml" />
       </list>
     </option>
   </component>
