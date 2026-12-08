@@ -1,8 +1,12 @@
 package com.springai.chatclintlearning.service;
 
+import com.springai.chatclintlearning.entity.Tut;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ChatServiceImpl implements ChatService{
@@ -32,10 +36,61 @@ public class ChatServiceImpl implements ChatService{
 //         -> User Message = AI se kya poochna hai.
 //         -> augmentSystemMessage() = Existing system instructions mein additional instructions add karna.
 
-        Prompt prompt1 = new Prompt("Tell me about java").augmentSystemMessage("as a Expert of java programming");
-        String content = chatClient.prompt(prompt1).call().content();
+//        ------ Way 2 ----
+        
+//        Prompt prompt1 = new Prompt("Tell me about java").augmentSystemMessage("as a Expert of java programming");
+//        String content = chatClient.prompt(prompt1)
+//                .call()
+//                .content();
+        
+//        Way 3 ---- Create Your Own Chat Response
+
+        String content = chatClient.prompt(prompt)
+                .call()
+                .chatResponse()
+                .getResult()
+                .getOutput()
+                .getText();
+        var metadata = chatClient.prompt(prompt)
+                .call()
+                .chatResponse()
+                .getResult().getMetadata();
 
         System.out.println(content);
-        return content;
+        System.out.println(metadata);
+        return "";
+    }
+
+    @Override
+    public Tut chatResEntity(String query) {
+
+        Tut response = chatClient.prompt(query)
+                .call()
+                .entity(Tut.class);
+
+        return response;
+    }
+
+    @Override
+    public List<Tut> chatResListEntity(String query) {
+
+        List<Tut> list = chatClient.prompt()
+                .system("""
+                    You are an expert programming teacher.
+                    Always return a valid JSON array.
+                    Each object must contain:
+                    - title
+                    - content
+                    - developedYear
+
+                    Do not include markdown formatting.
+                    Do not include explanations outside the JSON array.
+                    """)
+                .user(query)
+                .call()
+                .entity(new ParameterizedTypeReference< List< Tut > >() {
+        });
+
+        return list;
     }
 }
