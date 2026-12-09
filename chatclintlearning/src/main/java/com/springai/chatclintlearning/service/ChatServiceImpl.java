@@ -2,7 +2,9 @@ package com.springai.chatclintlearning.service;
 
 import com.springai.chatclintlearning.entity.Tut;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.ollama.api.OllamaChatOptions;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Service;
 
@@ -13,8 +15,13 @@ public class ChatServiceImpl implements ChatService{
 
     private ChatClient chatClient;
 
-    public ChatServiceImpl(ChatClient.Builder chatClient) {
-        this.chatClient = chatClient.build();
+//    public ChatServiceImpl(ChatClient.Builder chatClient) {
+//        this.chatClient = chatClient.build();
+//    }
+
+
+    public ChatServiceImpl(ChatClient chatClient) {
+        this.chatClient = chatClient;
     }
 
     @Override
@@ -93,4 +100,24 @@ public class ChatServiceImpl implements ChatService{
 
         return list;
     }
+
+
+//    Learn about defauld option
+    public String chatForDefaults(){
+
+//      This will run when this prompt use.
+//        This is Promp specific defaults.
+        Prompt prompt = new Prompt("Who is Rolando", OllamaChatOptions.builder()
+                .model("qwen2.5:1.5b")
+                .temperature(0.3)
+                .maxTokens(100)
+                .build());
+
+        String content = chatClient.prompt(prompt).call().content();
+
+        System.out.println(content);
+
+        return content;
+    };
+
 }

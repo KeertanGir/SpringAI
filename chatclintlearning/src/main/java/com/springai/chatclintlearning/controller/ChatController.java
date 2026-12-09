@@ -55,6 +55,14 @@ public class ChatController {
         return ResponseEntity.ok( tutList );
     }
 
+    @GetMapping("/defaults")
+    public ResponseEntity<String> chatForDefaults(
+            @RequestParam(value = "query", required = true) String query
+    ){
+        System.out.println(query);
+        String chat = chatService.chatForDefaults();
+        return ResponseEntity.ok( chat );
+    }
 
 
 

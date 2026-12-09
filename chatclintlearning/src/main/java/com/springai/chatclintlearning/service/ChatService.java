@@ -12,5 +12,7 @@ public interface ChatService {
 
     List<Tut> chatResListEntity(String query);
 
+//    This is for learning defaults options.
+    String chatForDefaults();
 
 }
